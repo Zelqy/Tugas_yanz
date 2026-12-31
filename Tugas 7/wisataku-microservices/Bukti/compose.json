@@ -1,0 +1,34 @@
+[
+  {
+    "service": "gateway",
+    "image": "wisataku7-gateway",
+    "id": "sha256:bcf7998c742b6604db65236e2c687314ea98334d783754b81cccc8b6ffdc85f0",
+    "size": 496533761,
+    "ports": "127.0.0.1:3000->3000/tcp",
+    "status": "healthy"
+  },
+  {
+    "service": "mariadb",
+    "image": "mariadb:11",
+    "id": "sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
+    "size": 454929082,
+    "ports": "3306/tcp",
+    "status": "healthy"
+  },
+  {
+    "service": "service-destinasi",
+    "image": "wisataku7-service-destinasi",
+    "id": "sha256:4d6d7aac1523b6e22cf170ab68b3681c6447d9605a06ba570f6f6dfeadcf0161",
+    "size": 783616307,
+    "ports": "5001/tcp",
+    "status": "healthy"
+  },
+  {
+    "service": "service-reservasi",
+    "image": "wisataku7-service-reservasi",
+    "id": "sha256:b5bf208f9da8c693203b2bb0f6e7e8c6b651a5b04ea29c573d65c7f33483eb21",
+    "size": 790592913,
+    "ports": "5002/tcp",
+    "status": "healthy"
+  }
+]

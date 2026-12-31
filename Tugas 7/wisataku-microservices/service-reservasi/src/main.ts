@@ -1,0 +1,27 @@
+import { Logger, ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { AppModule } from './app.module';
+import { RpcHttpExceptionFilter } from './common/filters/rpc-http-exception.filter';
+
+
+const DEFAULT_PORT = 5002;
+
+async function bootstrap() {
+  const host = process.env.SERVICE_RESERVASI_HOST!;
+  const port = Number(process.env.SERVICE_RESERVASI_PORT ?? DEFAULT_PORT);
+
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(AppModule, {
+    transport: Transport.TCP,
+    options: { host, port },
+  });
+
+  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+  // HttpException -> RpcException: tanpa ini Gateway hanya menerima "Internal server error".
+  app.useGlobalFilters(new RpcHttpExceptionFilter());
+
+  await app.listen();
+  Logger.log(`service-reservasi (TCP) siap di ${host}:${port}`, 'Bootstrap');
+}
+
+void bootstrap();
