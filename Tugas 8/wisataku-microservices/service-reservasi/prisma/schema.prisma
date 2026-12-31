@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  nama         String
+  email        String      @unique
+  passwordHash String
+  role         String      @default("wisatawan")
+  reservasi    Reservasi[]
+  createdAt    DateTime    @default(now())
+}
+
+model Reservasi {
+  id               Int       @id @default(autoincrement())
+  userId           Int
+  destinasiId      Int
+  tanggalKunjungan DateTime
+  jumlahTiket      Int
+  totalHarga       Float
+  status           String    @default("pending")
+  user             User      @relation(fields: [userId], references: [id])
+  createdAt        DateTime  @default(now())
+}

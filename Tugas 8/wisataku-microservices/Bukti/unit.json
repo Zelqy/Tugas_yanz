@@ -1,0 +1,22 @@
+[
+  [
+    "Harga anak dibulatkan dan kolom v1 tidak bocor",
+    "passed"
+  ],
+  [
+    "Harga nol dipertahankan",
+    "passed"
+  ],
+  [
+    "Admin lolos aturan admin",
+    "passed"
+  ],
+  [
+    "Wisatawan ditolak pada aturan admin",
+    "passed"
+  ],
+  [
+    "Kesalahan 404 dari TCP tetap 404",
+    "passed"
+  ]
+]

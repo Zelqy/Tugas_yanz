@@ -1,0 +1,7 @@
+{
+  "id": 3,
+  "destinasiId": 1,
+  "jumlahTiket": 2,
+  "totalHarga": 30000,
+  "status": "pending"
+}

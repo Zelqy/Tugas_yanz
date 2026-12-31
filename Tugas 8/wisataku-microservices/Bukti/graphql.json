@@ -1,0 +1,40 @@
+{
+  "query": "{destinasi(id:1){nama hargaTiket ratingRata ulasan{rating komentar} fasilitas{namaFasilitas}}}",
+  "response": {
+    "data": {
+      "destinasi": {
+        "nama": "Pantai Kuta Mandalika",
+        "hargaTiket": 15000,
+        "ratingRata": 4.67,
+        "ulasan": [
+          {
+            "rating": 5,
+            "komentar": "Cocok untuk liburan keluarga"
+          },
+          {
+            "rating": 4,
+            "komentar": "Airnya jernih, ramai saat akhir pekan"
+          },
+          {
+            "rating": 5,
+            "komentar": "Pemandangan pantai sangat indah"
+          }
+        ],
+        "fasilitas": [
+          {
+            "namaFasilitas": "Parkir"
+          },
+          {
+            "namaFasilitas": "Toilet"
+          },
+          {
+            "namaFasilitas": "Musholla"
+          },
+          {
+            "namaFasilitas": "Warung"
+          }
+        ]
+      }
+    }
+  }
+}

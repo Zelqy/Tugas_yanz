@@ -1,0 +1,58 @@
+[
+  [
+    "01 Registrasi wisatawan",
+    "passed"
+  ],
+  [
+    "02 Login JWT",
+    "passed"
+  ],
+  [
+    "03 Filter Pantai",
+    "passed"
+  ],
+  [
+    "04 Reservasi 2 tiket dan riwayat",
+    "passed"
+  ],
+  [
+    "05 Wisatawan ditolak menghapus destinasi",
+    "passed"
+  ],
+  [
+    "06 Query gabungan GraphQL",
+    "passed"
+  ],
+  [
+    "07 Query filter GraphQL",
+    "passed"
+  ],
+  [
+    "08 Reservasi tanpa JWT ditolak",
+    "passed"
+  ],
+  [
+    "09 Login admin dan tambah destinasi uji",
+    "passed"
+  ],
+  [
+    "10 Admin mengubah harga dan membaca ulang",
+    "passed"
+  ],
+  [
+    "11 Mutasi anonim ditolak",
+    "passed"
+  ],
+  [
+    "12 Mutasi ber-JWT tersimpan",
+    "passed"
+  ],
+  [
+    "13 Versi harga",
+    "passed"
+  ],
+  [
+    "14 Admin menghapus hanya data uji",
+    "passed"
+  ]
+]

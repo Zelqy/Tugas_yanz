@@ -1,0 +1,5 @@
+NAME                            IMAGE                                                                     COMMAND                  SERVICE             CREATED         STATUS                   PORTS
+wisataku8-gateway-1             wisataku8-gateway                                                         "docker-entrypoint.s…"   gateway             3 minutes ago   Up 3 minutes (healthy)   127.0.0.1:3008->3000/tcp
+wisataku8-mariadb-1             mariadb:11                                                                "docker-entrypoint.s…"   mariadb             7 minutes ago   Up 7 minutes (healthy)   3306/tcp
+wisataku8-service-destinasi-1   sha256:bd1c98700d39d2e4c4a0777a642f18d093719992e738f1c8d73f33982d1e21fb   "docker-entrypoint.s…"   service-destinasi   7 minutes ago   Up 6 minutes (healthy)   5001/tcp
+wisataku8-service-reservasi-1   sha256:2a7cddaa74daf789e91ec8b240b140cb05f76a6323877ea0ed03d8856188b5d0   "docker-entrypoint.s…"   service-reservasi   7 minutes ago   Up 6 minutes (healthy)   5002/tcp
