@@ -1,0 +1,18 @@
+WISATAKU | TUGAS 6 | BAB VI
+Integrasi microservices dan API Gateway — Sub-CPMK 5.1
+
+1. Bukti pengujian ulang pada 31 Desember 2026
+- verifikasi.txt: hasil yang dipilih dari keluaran verify-bab6.py, tanpa informasi akun dan token. 42 pemeriksaan terbagi atas 29 status HTTP serta 13 pemeriksaan nilai. Arsip proyek tanggal 27 November 2026 juga mencatat 42/42. Ini bukan 42 endpoint.
+- bacaan.json: pembacaan lokal /health, daftar, detail, agregasi serta filter.
+- swagger.png dan respons.png: dokumentasi dan respons langsung GET /destinasi/1/lengkap pada Swagger UI.
+- openapi.json: spesifikasi Gateway hasil eksekusi; contoh masukan autentikasi dihilangkan dari lampiran. operasi.csv: perbandingan respons uji dengan spesifikasi, dipisahkan titik koma. GET /api/docs-json adalah rute dokumentasi di luar 13 operasi.
+- cek-db.json: pemeriksaan pada basis data terpisah setelah skrip selesai. Kolom reservasi berurutan: id, destinasiId, jumlahTiket, totalHarga, status. tujuanTersisa menunjukkan jumlah baris destinasi dengan ID rujukan tersebut. Hal ini menjelaskan mengapa 42 pemeriksaan yang lulus tidak menjamin konsistensi setelah penghapusan.
+- Diagram/ menyertakan format SVG yang bisa diedit dan PNG untuk laporan.
+
+2. Pengulangan lokal
+Ekstrak arsip ke folder baru. Siapkan Node.js, npm, Python 3.10 atau lebih baru dan koneksi internet untuk instalasi pertama. Jalankan dari folder wisataku-microservices:
+    python -X utf8 ujilokal.py
+Port 3000, 5001 dan 5002 harus tersedia. Skrip memasang dependensi dari lockfile, menerapkan migrasi dan seed pada dua basis data latihan baru, lalu menjalankan aplikasi, memeriksa /health, menjalankan verify-bab6.py dan menghentikan proses yang dimulainya. Setiap eksekusi membuat folder uji baru. Data akun dan reservasi latihan tertinggal di folder uji lokal. Jangan membagikan folder tersebut. Jangan gunakan basis data pribadi atau produksi.
+
+3. Isi kode
+Salinan untuk pengulangan memakai alamat loopback, kunci JWT sementara yang sama bagi kedua komponen terkait serta kata sandi akun latihan yang dibuat saat proses dimulai. Nilai bawaan rahasia dan cuplikan token tidak disertakan. Kode bisnis, migrasi dan pemeriksaan fungsi mengikuti proyek yang dilampirkan. Tanggal pada skenario merupakan contoh tetap dari skrip, bukan tanggal pengujian. Tidak ada deployment publik.

@@ -1,0 +1,14 @@
+﻿Metode;Rute;HTTP teramati;Status belum didokumentasikan
+DELETE;/destinasi/{id};200, 404;404
+GET;/;200;-
+GET;/destinasi;200;-
+GET;/destinasi/{id};200, 400, 404;400, 404
+GET;/destinasi/{id}/lengkap;200;-
+GET;/health;200;-
+GET;/reservasi/saya;200;-
+PATCH;/destinasi/{id};200;-
+POST;/auth/login;200, 401;401
+POST;/auth/register;201, 409;409
+POST;/destinasi;201, 400, 401, 403;400, 401, 403
+POST;/destinasi/{id}/ulasan;201;-
+POST;/reservasi;201, 400, 401, 404;400, 401, 404

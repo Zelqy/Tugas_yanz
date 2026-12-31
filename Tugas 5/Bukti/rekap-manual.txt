@@ -1,0 +1,31 @@
+[1] GET  /destinasi (publik) -> 200
+[2] POST /destinasi tanpa token -> 401
+[3] POST /destinasi token palsu -> 401
+[4] POST /auth/register (role default wisatawan) -> 201
+[5] POST /auth/register role=admin -> 409
+[6] POST /auth/register email duplikat -> 409
+[7] POST /auth/register password < 6 karakter -> 400
+[8] POST /auth/login admin (benar) -> 200
+[9] POST /auth/login password salah -> 401
+[10] POST /auth/login ulang (cek konsistensi) -> 200
+[11] POST /auth/login wisatawan -> 200
+[12] POST /destinasi token wisatawan -> 403
+[13] POST /destinasi token admin -> 201
+[14] PATCH /destinasi/11 token admin -> 200
+[15] PATCH /destinasi/11 token wisatawan -> 403
+[16] GET  /destinasi?kategori=Pantai (filter) -> 200
+[17] POST /graphql tambahUlasan tanpa token -> 200
+[18] POST /graphql tambahUlasan dengan token -> 200
+[18b] POST /graphql ulasanByDestinasi tanpa token -> 200
+[19] GET  /api/docs-json securitySchemes -> bearer
+[20] openapi security pada POST /destinasi -> bearer
+
+[17] Operasi ditolak meski HTTP 200.
+[18] Respons berisi data.tambahUlasan, ID 5, rating 5.
+
+[POST /destinasi hargaTiket string] -> 400 (harap 400)
+[POST /destinasi tanpa nama] -> 400 (harap 400)
+[POST /destinasi nama kosong] -> 400 (harap 400)
+[graphql rating string] -> 400 (harap <500, bukan error Prisma)
+[graphql destinasiId 999999] -> 200
+ID 999999: respons GraphQL berisi errors, destinasi tidak ditemukan.

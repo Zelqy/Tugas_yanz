@@ -1,0 +1,489 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_info",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Informasi Gateway + alamat microservice yang dipakai",
+        "tags": [
+          "Gateway"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "AppController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Ping kedua microservice lewat TCP (bukti jalur komunikasi hidup)",
+        "tags": [
+          "Gateway"
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "[Publik] Registrasi pengguna -> pesan pengguna.register",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "[Publik] Login -> pesan pengguna.login (JWT diterbitkan service-reservasi)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/destinasi": {
+      "get": {
+        "operationId": "DestinasiController_findAll",
+        "parameters": [
+          {
+            "name": "kategori",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Pantai",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "[Publik] Daftar destinasi -> pesan destinasi.findAll",
+        "tags": [
+          "Destinasi"
+        ]
+      },
+      "post": {
+        "operationId": "DestinasiController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDestinasiDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Admin] Tambah destinasi -> pesan destinasi.create",
+        "tags": [
+          "Destinasi"
+        ]
+      }
+    },
+    "/destinasi/{id}/lengkap": {
+      "get": {
+        "operationId": "DestinasiController_findLengkap",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "[Publik] Destinasi + ulasan terbaru + fasilitas (agregasi 3 pesan: destinasi.findOne, ulasan.findTerbaru, fasilitas.findByDestinasi)",
+        "tags": [
+          "Destinasi"
+        ]
+      }
+    },
+    "/destinasi/{id}": {
+      "get": {
+        "operationId": "DestinasiController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "[Publik] Detail destinasi -> pesan destinasi.findOne",
+        "tags": [
+          "Destinasi"
+        ]
+      },
+      "patch": {
+        "operationId": "DestinasiController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDestinasiDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Admin] Ubah destinasi -> pesan destinasi.update",
+        "tags": [
+          "Destinasi"
+        ]
+      },
+      "delete": {
+        "operationId": "DestinasiController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Admin] Hapus destinasi -> pesan destinasi.remove",
+        "tags": [
+          "Destinasi"
+        ]
+      }
+    },
+    "/destinasi/{id}/ulasan": {
+      "post": {
+        "operationId": "DestinasiController_buatUlasan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUlasanDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Wisatawan] Kirim ulasan -> pesan ulasan.create (ratingRata dihitung ulang)",
+        "tags": [
+          "Destinasi"
+        ]
+      }
+    },
+    "/reservasi": {
+      "post": {
+        "operationId": "ReservasiController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReservasiDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Wisatawan/Admin] Buat reservasi -> pesan reservasi.create (userId dari JWT, harga dari service-destinasi)",
+        "tags": [
+          "Reservasi"
+        ]
+      }
+    },
+    "/reservasi/saya": {
+      "get": {
+        "operationId": "ReservasiController_findByUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "[Pemilik token] Reservasi milik saya -> pesan reservasi.findByUser",
+        "tags": [
+          "Reservasi"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "WisataKu API Gateway (Bab 6)",
+    "description": "Satu pintu HTTP untuk arsitektur microservices WisataKu. Gateway meneruskan permintaan ke service-destinasi (TCP 5001) dan service-reservasi (TCP 5002).",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer-auth": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "wisatawan"
+            ]
+          }
+        },
+        "required": [
+          "nama",
+          "email",
+          "password"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "CreateDestinasiDto": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "example": "Pantai Senggigi"
+          },
+          "kategori": {
+            "type": "string",
+            "example": "Pantai"
+          },
+          "lokasi": {
+            "type": "string",
+            "example": "Lombok Barat"
+          },
+          "hargaTiket": {
+            "type": "number",
+            "example": 15000
+          }
+        },
+        "required": [
+          "nama",
+          "kategori",
+          "hargaTiket"
+        ]
+      },
+      "UpdateDestinasiDto": {
+        "type": "object",
+        "properties": {
+          "nama": {
+            "type": "string",
+            "example": "Pantai Senggigi"
+          },
+          "kategori": {
+            "type": "string",
+            "example": "Pantai"
+          },
+          "lokasi": {
+            "type": "string",
+            "example": "Lombok Barat"
+          },
+          "hargaTiket": {
+            "type": "number",
+            "example": 15000
+          }
+        }
+      },
+      "CreateUlasanDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number",
+            "example": 5,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "komentar": {
+            "type": "string",
+            "example": "Pemandangannya luar biasa"
+          }
+        },
+        "required": [
+          "rating",
+          "komentar"
+        ]
+      },
+      "CreateReservasiDto": {
+        "type": "object",
+        "properties": {
+          "destinasiId": {
+            "type": "number",
+            "example": 1,
+            "description": "Wajib ada di service-destinasi"
+          },
+          "tanggalKunjungan": {
+            "type": "string",
+            "example": "2026-12-25"
+          },
+          "jumlahTiket": {
+            "type": "number",
+            "example": 2
+          }
+        },
+        "required": [
+          "destinasiId",
+          "tanggalKunjungan",
+          "jumlahTiket"
+        ]
+      }
+    }
+  }
+}

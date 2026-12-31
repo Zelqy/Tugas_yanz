@@ -1,0 +1,90 @@
+{
+  "unit": {
+    "numPassedTestSuites": 3,
+    "numTotalTests": 8,
+    "numPassedTests": 8,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "suites": {
+      "auth.service.spec.ts": [
+        {
+          "name": "harus menolak registrasi jika email sudah terdaftar",
+          "status": "passed"
+        },
+        {
+          "name": "harus menyimpan password sebagai hash bcrypt, bukan plaintext",
+          "status": "passed"
+        },
+        {
+          "name": "harus mengembalikan access_token untuk kredensial yang benar",
+          "status": "passed"
+        },
+        {
+          "name": "harus menolak login jika password salah (401)",
+          "status": "passed"
+        },
+        {
+          "name": "harus menolak login jika email tidak terdaftar (401)",
+          "status": "passed"
+        }
+      ],
+      "destinasi.controller.spec.ts": [
+        {
+          "name": "should be defined",
+          "status": "passed"
+        },
+        {
+          "name": "should return array",
+          "status": "passed"
+        }
+      ],
+      "app.controller.spec.ts": [
+        {
+          "name": "should return \"Hello World!\"",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "e2e": {
+    "numPassedTestSuites": 2,
+    "numTotalTests": 7,
+    "numPassedTests": 7,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "suites": {
+      "destinasi.e2e-spec.ts": [
+        {
+          "name": "GET /destinasi harus mengembalikan status 200 dan array (publik)",
+          "status": "passed"
+        },
+        {
+          "name": "POST /destinasi tanpa token harus ditolak (401)",
+          "status": "passed"
+        },
+        {
+          "name": "PATCH /destinasi/1 tanpa token harus ditolak (401)",
+          "status": "passed"
+        },
+        {
+          "name": "DELETE /destinasi/1 tanpa token harus ditolak (401)",
+          "status": "passed"
+        },
+        {
+          "name": "POST /destinasi dengan token wisatawan harus ditolak (403)",
+          "status": "passed"
+        },
+        {
+          "name": "POST /destinasi dengan token admin harus berhasil (201)",
+          "status": "passed"
+        }
+      ],
+      "app.e2e-spec.ts": [
+        {
+          "name": "/ (GET)",
+          "status": "passed"
+        }
+      ]
+    }
+  }
+}

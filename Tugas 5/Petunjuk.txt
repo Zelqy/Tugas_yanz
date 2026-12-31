@@ -1,0 +1,20 @@
+TUGAS 5 • BAB V | Keamanan dan Pengujian API WisataKu
+
+Bukti uji ulang: unit.txt dan e2e.txt adalah keluaran Jest pada 31 Desember 2026; hasil-jest.json mencantumkan kasus dan status tanpa jalur lokal. Uji memakai salinan proyek dengan JWT_SECRET sementara dan basis data SQLite terpisah. Rekap manual dan log k6 berasal dari arsip praktikum 26 November 2026. Log k6 disalin tanpa mengubah angka. Ringkasan manual tidak menyertakan akun atau token. Tidak ada berkas .env maupun basis data pribadi dalam paket ini.
+
+Kode untuk laboratorium lokal. Satu penyesuaian saat mengemas: nilai literal kunci pengembangan di auth.constants.ts tidak dibagikan; jika JWT_SECRET belum diatur, salinan lampiran membangkitkan kunci sementara saat proses dimulai. Tetapkan JWT_SECRET sendiri pada konfigurasi lingkungan untuk penggunaan lintas proses. Nilai peran admin pada registrasi hanya untuk latihan. Jangan mengekspos API ini ke jaringan publik.
+
+Cara mengulang di folder wisataku-api pada salinan baru:
+1. Gunakan Node.js dan npm. Buat .env lokal berisi DATABASE_URL="file:./latihan.db" dan JWT_SECRET yang acak untuk latihan. Jangan membagikan .env. Untuk Jest pastikan DATABASE_URL dan JWT_SECRET juga tersedia sebagai variabel lingkungan proses. Gunakan hanya basis data kosong khusus latihan. Uji E2E membuat akun sementara serta menambah dan menghapus data uji.
+2. Jalankan:
+   npm ci --ignore-scripts
+   npx prisma generate
+   npx prisma migrate deploy
+   npm run build
+   npm test -- --runInBand
+   npm run test:e2e -- --runInBand
+3. Untuk uji k6, jalankan di lingkungan lokal terisolasi:
+   node --env-file=.env dist/main.js
+   Periksa dahulu GET http://localhost:3000/destinasi. Pada terminal kedua dengan k6 terpasang, pastikan BASE_URL tidak disetel ke layanan lain lalu jalankan:
+   k6 run load-test.js
+   Gunakan data latihan yang representatif. Hasil waktu dapat berubah; log arsip bukan target angka yang harus persis sama. Dua ambang: p95 < 500 ms, proporsi kegagalan < 1%.

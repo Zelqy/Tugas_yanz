@@ -1,0 +1,53 @@
+Waktu        : 31 December 2026, 17:00:32
+Gateway      : http://127.0.0.1:3000
+Layanan      : service-destinasi tcp://127.0.0.1:5001, service-reservasi tcp://127.0.0.1:5002
+1. GATEWAY & JALUR TCP KE MICROSERVICE
+  [LULUS] GET / (informasi gateway)                                  harapan HTTP 200, aktual 200
+  [LULUS] GET /health (ping TCP ke dua microservice)                 harapan HTTP 200, aktual 200
+  [LULUS]   health.destinasi.service                                 harapan 'service-destinasi', aktual 'service-destinasi'
+  [LULUS]   health.reservasi.service                                 harapan 'service-reservasi', aktual 'service-reservasi'
+2. SERVICE-DESTINASI LEWAT GATEWAY (akses publik)
+  [LULUS] GET /destinasi                                             harapan HTTP 200, aktual 200
+  [LULUS]   jumlah destinasi hasil seed                              harapan True, aktual True
+  [LULUS] GET /destinasi?kategori=Pantai (filter diteruskan sebagai payload) harapan HTTP 200, aktual 200
+  [LULUS]   semua hasil berkategori Pantai                           harapan True, aktual True
+  [LULUS] GET /destinasi/1                                           harapan HTTP 200, aktual 200
+  [LULUS] GET /destinasi/99999 (404 dari microservice diteruskan gateway) harapan HTTP 404, aktual 404
+  [LULUS] GET /destinasi/abc (validasi parameter di gateway)         harapan HTTP 400, aktual 400
+3. AUTENTIKASI (data pengguna ada di service-reservasi)
+  [LULUS] POST /auth/login wisatawan                                 harapan HTTP 200, aktual 200
+  [LULUS] POST /auth/login admin                                     harapan HTTP 200, aktual 200
+  [LULUS] POST /auth/login password salah                            harapan HTTP 401, aktual 401
+  [LULUS] POST /auth/register (akun baru)                            harapan HTTP 201, aktual 201
+  [LULUS] POST /auth/register email duplikat                         harapan HTTP 409, aktual 409
+4. OTORISASI (JWT diverifikasi di Gateway, peran dicek RolesGuard)
+  [LULUS] POST /destinasi tanpa token                                harapan HTTP 401, aktual 401
+  [LULUS] POST /destinasi dengan token wisatawan (bukan admin)       harapan HTTP 403, aktual 403
+  [LULUS] POST /destinasi payload tidak valid (hargaTiket kosong)    harapan HTTP 400, aktual 400
+5. CRUD DESTINASI (admin) -- pesan destinasi.create/update/remove
+  [LULUS] POST /destinasi (admin) menyimpan ke basis data destinasi  harapan HTTP 201, aktual 201
+  [LULUS] GET /destinasi/{id baru}                                   harapan HTTP 200, aktual 200
+  [LULUS]   nama sesuai                                              harapan 'Destinasi Uji Bab6 31122026-170032', aktual 'Destinasi Uji Bab6 31122026-170032'
+  [LULUS] PATCH /destinasi/{id baru} (admin)                         harapan HTTP 200, aktual 200
+  [LULUS]   hargaTiket setelah diubah                                harapan 15000, aktual 15000
+  [LULUS] GET /destinasi/1/lengkap (agregasi 3 pesan TCP)            harapan HTTP 200, aktual 200
+  [LULUS]   ada ulasanTerbaru                                        harapan True, aktual True
+  [LULUS]   ada fasilitas                                            harapan True, aktual True
+  [LULUS] POST /destinasi/{id baru}/ulasan (wisatawan)               harapan HTTP 201, aktual 201
+  [LULUS]   ratingRata dihitung ulang di microservice                harapan 4, aktual 4
+6. RESERVASI -- KOMUNIKASI ANTAR-MICROSERVICE (harga dari service-destinasi)
+  [LULUS] POST /reservasi tanpa token                                harapan HTTP 401, aktual 401
+  [LULUS] POST /reservasi (wisatawan, userId dari JWT)               harapan HTTP 201, aktual 201
+  [LULUS]   totalHarga = hargaTiket (15000) x jumlahTiket (2)        harapan 30000, aktual 30000
+  [LULUS]   status awal reservasi                                    harapan 'pending', aktual 'pending'
+  [LULUS] POST /reservasi destinasi tidak ada (404 diteruskan dari service-destinasi) harapan HTTP 404, aktual 404
+  [LULUS] POST /reservasi tanggalKunjungan tidak valid               harapan HTTP 400, aktual 400
+  [LULUS] GET /reservasi/saya                                        harapan HTTP 200, aktual 200
+  [LULUS]   reservasi milik pengguna token                           harapan True, aktual True
+7. DOKUMENTASI & PEMBERSIHAN
+  [LULUS] GET /api/docs-json (OpenAPI gateway)                       harapan HTTP 200, aktual 200
+  [LULUS]   skema keamanan bearer-auth terdaftar                     harapan True, aktual True
+  [LULUS] DELETE /destinasi/{id baru} (admin, bersihkan data uji)    harapan HTTP 200, aktual 200
+  [LULUS] GET /destinasi/{id baru} setelah dihapus                   harapan HTTP 404, aktual 404
+  [LULUS] DELETE /destinasi/9999 (tidak ada)                         harapan HTTP 404, aktual 404
+RINGKASAN: 42/42 pemeriksaan LULUS, 0 GAGAL.

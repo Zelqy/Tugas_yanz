@@ -1,0 +1,147 @@
+{
+  "/health": {
+    "gateway": "ok",
+    "destinasi": {
+      "service": "service-destinasi",
+      "transport": "TCP",
+      "status": "ok",
+      "waktu": "2026-12-31T09:00:31.576Z"
+    },
+    "reservasi": {
+      "service": "service-reservasi",
+      "transport": "TCP",
+      "status": "ok",
+      "waktu": "2026-12-31T09:00:31.583Z"
+    }
+  },
+  "/destinasi": [
+    {
+      "id": 6,
+      "nama": "Sate Bulayak Suranadi",
+      "kategori": "Kuliner",
+      "lokasi": "Lombok Barat",
+      "hargaTiket": 12000,
+      "ratingRata": 4.5,
+      "createdAt": "2026-12-31T08:58:42.795Z"
+    },
+    {
+      "id": 5,
+      "nama": "Air Terjun Sendang Gile",
+      "kategori": "Gunung",
+      "lokasi": "Lombok Utara",
+      "hargaTiket": 15000,
+      "ratingRata": 5,
+      "createdAt": "2026-12-31T08:58:42.751Z"
+    },
+    {
+      "id": 4,
+      "nama": "Desa Sade",
+      "kategori": "Budaya",
+      "lokasi": "Lombok Tengah",
+      "hargaTiket": 25000,
+      "ratingRata": 4.5,
+      "createdAt": "2026-12-31T08:58:42.698Z"
+    },
+    {
+      "id": 3,
+      "nama": "Bukit Merese",
+      "kategori": "Bukit",
+      "lokasi": "Lombok Tengah",
+      "hargaTiket": 10000,
+      "ratingRata": 4.5,
+      "createdAt": "2026-12-31T08:58:42.621Z"
+    },
+    {
+      "id": 2,
+      "nama": "Gili Trawangan",
+      "kategori": "Pulau",
+      "lokasi": "Lombok Utara",
+      "hargaTiket": 20000,
+      "ratingRata": 4.5,
+      "createdAt": "2026-12-31T08:58:42.557Z"
+    },
+    {
+      "id": 1,
+      "nama": "Pantai Kuta Mandalika",
+      "kategori": "Pantai",
+      "lokasi": "Lombok Tengah",
+      "hargaTiket": 15000,
+      "ratingRata": 4.67,
+      "createdAt": "2026-12-31T08:58:42.464Z"
+    }
+  ],
+  "/destinasi/1": {
+    "id": 1,
+    "nama": "Pantai Kuta Mandalika",
+    "kategori": "Pantai",
+    "lokasi": "Lombok Tengah",
+    "hargaTiket": 15000,
+    "ratingRata": 4.67,
+    "createdAt": "2026-12-31T08:58:42.464Z"
+  },
+  "/destinasi/1/lengkap": {
+    "id": 1,
+    "nama": "Pantai Kuta Mandalika",
+    "kategori": "Pantai",
+    "lokasi": "Lombok Tengah",
+    "hargaTiket": 15000,
+    "ratingRata": 4.67,
+    "createdAt": "2026-12-31T08:58:42.464Z",
+    "ulasanTerbaru": [
+      {
+        "id": 3,
+        "destinasiId": 1,
+        "rating": 5,
+        "komentar": "Cocok untuk liburan keluarga",
+        "createdAt": "2026-12-31T08:58:42.545Z"
+      },
+      {
+        "id": 2,
+        "destinasiId": 1,
+        "rating": 4,
+        "komentar": "Airnya jernih, ramai saat akhir pekan",
+        "createdAt": "2026-12-31T08:58:42.535Z"
+      },
+      {
+        "id": 1,
+        "destinasiId": 1,
+        "rating": 5,
+        "komentar": "Pemandangan pantai sangat indah",
+        "createdAt": "2026-12-31T08:58:42.526Z"
+      }
+    ],
+    "fasilitas": [
+      {
+        "id": 1,
+        "destinasiId": 1,
+        "namaFasilitas": "Parkir"
+      },
+      {
+        "id": 2,
+        "destinasiId": 1,
+        "namaFasilitas": "Toilet"
+      },
+      {
+        "id": 3,
+        "destinasiId": 1,
+        "namaFasilitas": "Musholla"
+      },
+      {
+        "id": 4,
+        "destinasiId": 1,
+        "namaFasilitas": "Warung"
+      }
+    ]
+  },
+  "/destinasi?kategori=Pantai": [
+    {
+      "id": 1,
+      "nama": "Pantai Kuta Mandalika",
+      "kategori": "Pantai",
+      "lokasi": "Lombok Tengah",
+      "hargaTiket": 15000,
+      "ratingRata": 4.67,
+      "createdAt": "2026-12-31T08:58:42.464Z"
+    }
+  ]
+}
